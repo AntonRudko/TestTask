@@ -1,0 +1,27 @@
+@tailwind components;
+@tailwind utilities;
+
+body {
+	font-family: 'Inter', system-ui;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background-color: #e7f6ff;
+}
+
+button {
+	background-color: transparent;
+	border: 0px;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.input {
+	border: none;
+	padding: 10px;
+	font-size: 16px;
+}
+
+.input:focus {
+	outline: none;
+	border: none;
+}
