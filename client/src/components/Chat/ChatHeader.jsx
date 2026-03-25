@@ -13,18 +13,11 @@ const ChatHeader = ({ name, about, avatar, online }) => {
 			<div className='flex-1 flex flex-col gap-1 md:gap-0'>
 				<div className='flex items-center gap-2'>
 					<div className='text-base md:text-xl font-semibold text-gray-800'>{name}</div>
-					{about ? (
-						<p className='text-sm md:text-base text-green-500  '>{online ? 'online' : ''}</p>
-					) : (
-						''
+					{online && (
+						<p className='text-sm md:text-base text-green-500'>online</p>
 					)}
 				</div>
-				{!about ? (
-					<p className='text-sm md:text-base text-green-500'>{online ? 'online' : ''}</p>
-				) : (
-					''
-				)}
-				<p className='text-xs md:text-lg text-gray-600'>{about}</p>
+				{about && <p className='text-xs md:text-lg text-gray-600'>{about}</p>}
 			</div>
 		</header>
 	);

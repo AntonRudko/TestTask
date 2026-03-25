@@ -7,7 +7,7 @@ export function useSocket({ setCurrentUser, setMessagesByChat, setContacts }) {
 	React.useEffect(() => {
 		const savedUser = localStorage.getItem('chatUser');
 
-		const socket = io('http://localhost:3001', {
+		const socket = io(process.env.REACT_APP_SERVER_URL || 'http://localhost:3001', {
 			auth: {
 				user: savedUser ? JSON.parse(savedUser) : null,
 			},
@@ -27,12 +27,6 @@ export function useSocket({ setCurrentUser, setMessagesByChat, setContacts }) {
 			}));
 		});
 
-		// socket.on('messages:init', serverMessages => {
-		// 	setMessagesByChat(prev => ({
-		// 		...prev,
-		// 		...serverMessages,
-		// 	}));
-		// });
 		socket.on('messages:init', chats => {
 			const map = {};
 
@@ -58,8 +52,18 @@ export function useSocket({ setCurrentUser, setMessagesByChat, setContacts }) {
 			}));
 		});
 
+		socket.on('connect_error', err => {
+			console.error('Socket connection error:', err.message);
+		});
+
 		return () => {
-			socket.off();
+			socket.off('user:init');
+			socket.off('receive_message');
+			socket.off('messages:init');
+			socket.off('contacts:init');
+			socket.off('contacts:update');
+			socket.off('chat:messages');
+			socket.off('connect_error');
 			socket.disconnect();
 		};
 	}, [setContacts, setCurrentUser, setMessagesByChat]);

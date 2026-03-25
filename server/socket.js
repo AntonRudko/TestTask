@@ -1,5 +1,5 @@
 import { createUser, getUserBySocketId, removeUser } from './state/users.js';
-import { addMessage, getAllChats, getMessages } from './utils/storage.js';
+import { addMessage, getAllChats, getMessages, clearChat } from './utils/storage.js';
 import {
 	createContact,
 	addOnlineSocket,
@@ -17,7 +17,7 @@ let spamBotStarted = false;
 export const initSocket = io => {
 	if (!spamBotStarted) {
 		startSpamBot(payload => {
-			io.emit('receive_message', payload);
+			io.to(payload.chatId).emit('receive_message', payload);
 		});
 		spamBotStarted = true;
 	}
@@ -68,6 +68,10 @@ export const initSocket = io => {
 
 		socket.on('join_chat', ({ chatId }) => {
 			socket.join(chatId);
+		});
+
+		socket.on('delete_chat', ({ chatId }) => {
+			clearChat(chatId);
 		});
 
 		socket.on('get_chat_messages', ({ chatId }) => {

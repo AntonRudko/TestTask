@@ -6,15 +6,15 @@ const REVERSE_BOT_NAME = 'Reverse bot';
 
 const reverseText = text => text.split('').reverse().join('');
 
-export const handleReverseBot = (chatId, text, emit) => {
+export const handleReverseBot = async (chatId, text, emit) => {
 	if (!chatId.endsWith(REVERSE_BOT_ID)) return;
 
-	randomDelay(3000).then(() => {
-		const message = addMessage(chatId, REVERSE_BOT_ID, reverseText(text), REVERSE_BOT_NAME);
+	await randomDelay(3000);
 
-		emit({
-			chatId,
-			message,
-		});
+	const message = addMessage(chatId, REVERSE_BOT_ID, reverseText(text), REVERSE_BOT_NAME);
+
+	emit({
+		chatId,
+		message,
 	});
 };

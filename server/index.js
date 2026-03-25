@@ -5,7 +5,7 @@ import { initSocket } from './socket.js';
 
 const app = express();
 const server = http.createServer(app);
-const port = 3001;
+const port = process.env.PORT || 3001;
 
 const io = new Server(server, {
 	cors: { origin: '*' },

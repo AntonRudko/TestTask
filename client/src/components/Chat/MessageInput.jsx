@@ -13,22 +13,30 @@ const MessageInput = ({ onSend }) => {
 	};
 
 	const handleKeyDown = e => {
-		if (e.key === 'Enter') {
+		if (e.key === 'Enter' && !e.shiftKey) {
 			e.preventDefault();
 			handleSend();
 		}
 	};
 
+	const handleInput = e => {
+		const el = e.target;
+		el.style.height = 'auto';
+		el.style.height = Math.min(el.scrollHeight, 96) + 'px';
+	};
+
 	return (
-		<div className='flex items-center gap-3'>
-			<input
+		<div className='flex items-end gap-3'>
+			<textarea
 				id='messageInput'
-				type='text'
+				rows={1}
 				value={value}
 				placeholder='Type a message...'
 				onChange={e => setValue(e.target.value)}
 				onKeyDown={handleKeyDown}
-				className='input flex-1 px-3 py-2'
+				onInput={handleInput}
+				className='input flex-1 px-3 py-2 resize-none overflow-hidden'
+				style={{ maxHeight: '96px' }}
 			/>
 
 			<button

@@ -15,7 +15,7 @@ const MessagesList = ({ messages = [], currentUser }) => {
 				<MessageBubble
 					key={`${message.id}-${message.time}`}
 					{...message}
-					isMine={message.author === currentUser?.name}
+					isMine={message.authorId === currentUser?.id}
 				/>
 			))}
 			<div ref={bottomRef} />
